@@ -492,7 +492,7 @@ def build():
     hoje = datetime.date.today().strftime("%d/%m/%Y")
     sha = hashlib.sha1(body.encode()).hexdigest()[:7]
     foot = (f'<footer class="foot"><div class="foot-in">'
-            f'<span>vendeaqui · CRM de vendas · um produto do Seu Condomínio · '
+            f'<span>vendeaqui · CRM de vendas · um produto corpfy · '
             f'<a href="/privacidade">Privacidade</a></span>'
             f'<span>Livreto v{hoje} · {sha}</span></div></footer>')
 
