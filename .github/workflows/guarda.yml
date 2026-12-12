@@ -29,8 +29,10 @@ jobs:
       - name: O número canônico é bem formado
         run: |
           CANON=$(cat .whatsapp | tr -d '[:space:]')
-          echo "$CANON" | grep -qE '^55[0-9]{11}$' \
-            || { echo "::error::.whatsapp deve ser 55 + DDD + 9 dígitos, veio '$CANON'"; exit 1; }
+          # 13 dígitos, ou 12 quando o WhatsApp registrou o celular sem o nono dígito
+          # (DDD válido + 8 dígitos começando em 6-9). Igual ao baterponto-site.
+          echo "$CANON" | grep -qE '^55([0-9]{11}|[1-9]{2}[6-9][0-9]{7})$' \
+            || { echo "::error::.whatsapp deve ser 55 + DDD + celular (13 dígitos, ou 12 sem o nono), veio '$CANON'"; exit 1; }
 
       - name: Todo link wa.me aponta para o número canônico
         run: |
